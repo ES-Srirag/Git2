@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aurora — Awwwards-style Landing</title>
+  <meta name="description" content="A sleek, award-worthy landing page template (single file index.html).">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#7c3aed; /* purple */
+      --accent2:#06b6d4; /* cyan */
+      --glass: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.55);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                  var(--bg);
+      color:#eef2ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* Layout */
+    header{position:fixed;inset:0 0 auto 0;z-index:80}
+    .nav{display:flex;align-items:center;gap:28px;padding:22px 36px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:0.4px}
+    .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:inline-grid;place-items:center;box-shadow:0 6px 18px rgba(12,18,30,0.6)}
+    .logo svg{filter:drop-shadow(0 6px 20px rgba(124,58,237,0.18))}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{color:#fff;transform:translateY(-2px)}
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      display:grid;align-items:center;grid-template-columns:1fr 460px;gap:48px;padding:120px 6vw 80px 6vw;position:relative;z-index:1
+    }
+    .eyebrow{display:inline-block;padding:6px 10px;background:linear-gradient(90deg, rgba(124,58,237,0.14), rgba(6,182,212,0.06));border-radius:999px;font-weight:600;color:var(--accent2);font-size:13px}
+    h1{font-size:48px;margin:18px 0 10px;line-height:1.02}
+    p.lead{color:var(--muted);max-width:62ch}
+
+    .cta{display:flex;gap:14px;margin-top:18px}
+    .btn{padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:#021022;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(6,182,212,0.08)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Right column card */
+    .glass-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:22px;box-shadow: 0 10px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .preview{display:grid;grid-template-rows:auto 1fr;gap:18px}
+    .preview .meta{display:flex;justify-content:space-between;align-items:center}
+    .meta small{color:var(--muted)}
+    .mock{height:320px;border-radius:12px;background:linear-gradient(180deg, rgba(10,15,25,0.6), rgba(2,6,23,0.7));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .mock .screen{width:88%;height:82%;border-radius:10px;background:linear-gradient(90deg, rgba(124,58,237,0.15), rgba(6,182,212,0.06));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:40px 6vw}
+    .feature{background:var(--card);padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin:10px 0 6px}
+    .feature p{color:var(--muted);font-size:14px}
+
+    /* Case study */
+    .case{padding:40px 6vw;display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .case .media{height:320px;border-radius:16px;background:linear-gradient(120deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));display:flex;align-items:center;justify-content:center}
+
+    /* Footer */
+    footer{padding:42px 6vw;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+    .socials{display:flex;gap:12px}
+    .chip{padding:8px 12px;background:var(--glass);border-radius:999px;font-weight:600;color:var(--muted)}
+
+    /* Small screens */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;padding:120px 4vw 50px}
+      .features{grid-template-columns:1fr}
+      .case{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+
+    /* Subtle animations */
+    .fade-up{opacity:0;transform:translateY(14px);animation:fadeUp .9s ease forwards}
+    .delay-1{animation-delay:.12s}
+    .delay-2{animation-delay:.24s}
+    .delay-3{animation-delay:.36s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* Fancy cursor */
+    .cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo" aria-hidden>
+        <!-- simple mark -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8-8-3.582-8-8z" fill="white" opacity="0.07"/>
+          <path d="M7 12c0-2.761 2.239-5 5-5s5 2.239 5 5" stroke="#fff" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      Aurora
+    </div>
+
+    <nav aria-label="Main navigation" style="margin-left:18px">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#case">Case</a></li>
+      </ul>
+    </nav>
+
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <button class="chip">Request Invite</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow fade-up delay-1">Studio • Interface • Motion</span>
+      <h1 class="fade-up delay-2">Crafting immersive web experiences — designed to stop the scroll.</h1>
+      <p class="lead fade-up delay-3">We specialize in high-concept websites and digital identities — clean code, considered motion, and strong storytelling. Built with performance and delight in mind.</p>
+
+      <div class="cta fade-up" style="margin-top:20px">
+        <button class="btn">See our work</button>
+        <button class="btn secondary">View case studies</button>
+      </div>
+
+      <div style="margin-top:26px;display:flex;gap:14px;align-items:center">
+        <div style="display:flex;gap:12px">
+          <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));display:grid;place-items:center;font-weight:700">A</div>
+          <div style="display:flex;flex-direction:column">
+            <small style="color:var(--muted)">Trusted by</small>
+            <strong>Seven studios &amp; product teams</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="glass-card fade-up delay-2">
+      <div class="preview">
+        <div class="meta">
+          <div>
+            <strong>Project preview</strong>
+            <div style="font-size:12px;color:var(--muted)">New — interactive concept</div>
+          </div>
+          <small>2m demo</small>
+        </div>
+
+        <div class="mock" aria-hidden>
+          <div class="screen">Interactive concept — drag to explore</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <small style="color:var(--muted)">Performance: <strong>98%</strong></small>
+          <div style="display:flex;gap:8px">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.02);display:grid;place-items:center">•</div>
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.02);display:grid;place-items:center">•</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="features" class="features">
+    <div class="feature fade-up delay-1">
+      <h3>Design Systems</h3>
+      <p>Scalable systems for consistent experiences across products and platforms.</p>
+    </div>
+    <div class="feature fade-up delay-2">
+      <h3>Motion & Interaction</h3>
+      <p>Micro-interactions that reinforce brand character and guide eye flow.</p>
+    </div>
+    <div class="feature fade-up delay-3">
+      <h3>Performance</h3>
+      <p>Optimized assets and code for fast load times and smooth runtime performance.</p>
+    </div>
+  </section>
+
+  <section id="case" class="case">
+    <div>
+      <h2 style="margin:0 0 10px">Case Study: Nova App</h2>
+      <p style="color:var(--muted);margin-bottom:18px">A product launch site designed to highlight narrative, motion, and conversion. We explored a split-grid layout and progressive reveal to improve engagement.</p>
+      <ul style="color:var(--muted);padding-left:18px">
+        <li>Conversion lift: +23%</li>
+        <li>Average session duration: 2m 18s</li>
+        <li>Accessibility improvements for screen reader users</li>
+      </ul>
+    </div>
+    <div class="media fade-up delay-2">Mock media — prototype</div>
+  </section>
+
+</main>
+
+<footer>
+  <div style="display:flex;gap:18px;align-items:center">
+    <div class="brand" style="font-size:16px">Aurora</div>
+    <div style="color:var(--muted)">© <span id="year"></span> Aurora Studio</div>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="socials">
+      <a class="chip" href="#">Dribbble</a>
+      <a class="chip" href="#">Behance</a>
+      <a class="chip" href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" id="cursor"></div>
+
+<script>
+  // small interactive touches
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // fade-up on load: simple intersection observer to trigger other elements later
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.12});
+  document.querySelectorAll('.fade-up').forEach(el=>{ obs.observe(el); el.addEventListener('animationend', ()=>el.style.opacity='1'); });
+
+  // custom cursor (small) — reduces motion for touch devices
+  const cursor = document.getElementById('cursor');
+  if('ontouchstart' in window) cursor.style.display='none';
+  else{
+    window.addEventListener('mousemove', e=>{
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    // grow when hovering interactive elements
+    document.querySelectorAll('button,a').forEach(el=>{
+      el.addEventListener('mouseenter', ()=>{ cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; });
+      el.addEventListener('mouseleave', ()=>{ cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+    });
+  }
+
+  // simple keyboard shortcut: press "/" to focus on the CTA (first button)
+  window.addEventListener('keydown', e=>{
+    if(e.key === '/'){
+      e.preventDefault();
+      const b = document.querySelector('.btn');
+      if(b) b.focus();
+    }
+  });
+</script>
+
+</body>
+</html>
